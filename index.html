@@ -191,7 +191,7 @@ footer{background:var(--teal);color:#f4efe3}footer .wrap{display:flex;flex-wrap:
       <div id="r-was"></div>
       <ul id="r-lines"></ul>
       <a class="btn main" href="#book">Book this clean</a>
-      <small>Estimate for a home in normal condition. Heavy mould, pet hair or very dirty homes may cost more; we always tell you before we start. Share &amp; save can take a further 10% off on the day.</small>
+      <small>Estimate for a home in normal condition. Heavy mould, pet hair or very dirty homes may cost more; we always tell you before we start. Recommend us to friends and save 10% on your next clean.</small>
     </aside>
   </div>
 </div></section>
@@ -206,14 +206,14 @@ footer{background:var(--teal);color:#f4efe3}footer .wrap{display:flex;flex-wrap:
       <small>One per household, first booking only.</small>
     </div>
     <div class="offer two">
-      <span class="tag">After the clean</span>
-      <h3>Share &amp; save another 10%</h3>
+      <span class="tag">Recommend &amp; save</span>
+      <h3>10% off your next clean</h3>
       <ol>
-        <li>Happy with the clean? Post a photo of it on Facebook or Instagram and tag Mango &amp; Mop, or share our page.</li>
-        <li>Show us the post before you pay.</li>
-        <li>We take a further 10% off that bill.</li>
+        <li>Happy with our work? Recommend us to a friend, neighbour, family member or your property manager.</li>
+        <li>They mention your name when they book (there's a box for it in the form).</li>
+        <li>After their clean is done, you get 10% off your next clean. They still get their own 10% off as a new customer.</li>
       </ol>
-      <small>This thank-you is for sharing, not for reviews. We never pay or give discounts for reviews, so every review you read about us is honest.</small>
+      <small>No limit: every friend who books earns you another 10% off a future clean. We never pay or give discounts for online reviews, likes or follows, so everything you read about us is honest.</small>
     </div>
   </div>
 </div></section>
@@ -241,6 +241,7 @@ footer{background:var(--teal);color:#f4efe3}footer .wrap{display:flex;flex-wrap:
     <div><label for="f-reply">Best way to reply</label><select id="f-reply" name="reply"><option>Text message</option><option>WhatsApp</option><option>Phone call</option><option>Email</option></select></div>
     <div><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date"></div>
     <div><label for="f-time">Time</label><select id="f-time" name="time"><option>Morning</option><option>Afternoon</option><option>Flexible</option></select></div>
+    <div class="full"><label for="f-ref">Who recommended us? (optional)</label><input id="f-ref" name="referred_by" placeholder="Their name, so they get 10% off"></div>
     <div class="full"><label for="f-job">Clean and quote</label><input id="f-job" name="job" readonly></div>
     <div class="full"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" placeholder="Inspection date, pets, parking, access, carpets, mould, questions…"></textarea></div>
     <div id="status" role="status"></div>
@@ -292,8 +293,8 @@ const FAQ=[
  ["When do I pay?","After the clean, once you've checked it. Bank transfer or cash. We never ask for money upfront."],
  ["Do I need to be home?","No. Many customers leave a key in a lockbox or with the agent. We'll message you when we arrive and when we finish, with photos."],
  ["Do you bring supplies?","Yes, all equipment and products. Tell us if you'd like eco or fragrance-free products."],
- ["How does Share & save work?","After your clean, if you're happy, post a photo of the result on Facebook or Instagram and tag Mango & Mop (or share our page), then show us before you pay. We take 10% off that bill. It can be combined with the first-clean discount."],
- ["Do you reward reviews?","No. We'd love an honest Google review if you're happy, but we never pay, discount or reward anyone for a review, good or bad. That way you can trust what you read about us."],
+ ["How does Recommend & save work?","Tell a friend, neighbour, family member or property manager about us. When they book and mention your name, and their clean is done, you get 10% off your next clean. There's no limit, and they still get their own 10% off as a new customer."],
+ ["Do you reward reviews or follows?","No. We'd love an honest Google review if you're happy, but we never pay, discount or reward anyone for reviews, likes or follows, good or bad. That way you can trust what you read about us."],
  ["Can I cancel or move my booking?","Yes, free with 24 hours' notice. Just reply to your confirmation message."]
 ];
 const $=s=>document.querySelector(s);
@@ -359,7 +360,7 @@ $("#bform").addEventListener("submit",async e=>{
   const btn=$("#f-send");btn.disabled=true;btn.textContent="Sending…";
   try{
     const r=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(to),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-      body:JSON.stringify({name:fd.name,phone:fd.phone,email:fd.email,suburb:fd.suburb,reply_by:fd.reply,date:fd.date||"flexible",time:fd.time,job:fd.job,notes:fd.notes,_subject:"New cleaning booking: "+fd.suburb,_template:"table",_replyto:fd.email||undefined})});
+      body:JSON.stringify({name:fd.name,phone:fd.phone,email:fd.email,suburb:fd.suburb,reply_by:fd.reply,date:fd.date||"flexible",time:fd.time,job:fd.job,referred_by:fd.referred_by||"-",notes:fd.notes,_subject:"New cleaning booking: "+fd.suburb,_template:"table",_replyto:fd.email||undefined})});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&String(j.success)!=="false"){show("ok","Thanks! Your request is in. We'll reply with your fixed price soon.");e.target.reset();calc()}
     else throw 0;
