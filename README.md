@@ -1,2 +1,2 @@
-# Mango & Mop website
-Static site published with GitHub Pages from this branch.
+# Moved
+The Mango & Mop website now lives at https://leaseclean.au (hosted on Cloudflare Pages).
